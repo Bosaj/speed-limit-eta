@@ -2,7 +2,7 @@
 
 > Estimate journey time from the speed limits along a route, for roads where navigation apps have poor data.
 
-**Status:** pre-alpha scaffold (no code yet). **Feasibility rating:** 3/10 — navigation apps already estimate ETAs; only useful where their data is weak.
+**Status:** active implementation (`v0.1`–`v0.4` core engine in `src/speed_limit_eta`). **Feasibility rating:** 3/10 — navigation apps already estimate ETAs; only useful where their data is weak.
 **Idea:** #06 in the owner's ideas backlog. **Author:** Oussama Elhadji (`@Bosaj`) <oussousselhadji@gmail.com>.
 
 ---
@@ -56,8 +56,14 @@ This repo is a **scaffold**: README + standard files, no implementation yet. If 
 ## Getting started
 
 ```bash
-# nothing to run yet — this is a scaffold.
+PYTHONPATH=src python -m unittest discover -s tests -p "test_*.py" -v
 ```
+
+### Implemented Modules (`src/speed_limit_eta/core.py`)
+- `MoroccoRegulatoryPresets` — Code de la route (Dahir n° 1-10-07 / Loi n° 52-05 & Decree n° 2-10-420) speed limits for ADM autoroutes (120 km/h), national/regional roads (100 km/h), and urban zones (60 km/h / 30 km/h).
+- `KinematicsCalculator` & `TurnPenaltyEstimator` — Acceleration/deceleration profiles, uphill grade resistance, heavy-vehicle mountain descent engine-braking caps, stop/traffic-light/toll delays, and roundabout traversal times.
+- `LegalSpeedEtaEngine` & `CommunitySpeedSignRegistry` — Transparent legal-speed ETA breakdown with confidence bands, probationary/driving-school/HGV compliance profiles, and crowd-sourced speed-sign moderation + OSM `maxspeed` export.
+- `GPXSpeedVisualizer` — GPX 1.1 XML and Leaflet/Mapbox color-coded GeoJSON FeatureCollection export.
 
 ## 📄 License
 **Proprietary & Commercial Software License** — All Rights Reserved © 2026 Oussama Elhadji (`@Bosaj`) <[oussousselhadji@gmail.com](mailto:oussousselhadji@gmail.com)>.
