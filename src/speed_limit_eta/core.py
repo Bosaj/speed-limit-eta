@@ -24,13 +24,15 @@ from dataclasses import asdict, dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
 
-# Default passenger-car speed limits (km/h) under Moroccan Law 52-05 (Code de la route)
-# and implementing Decree n° 2-10-420 on road traffic rules:
-# - Autoroutes du Maroc (ADM): 120 km/h (urban autoroute segments may post 100 km/h)
-# - Voie express (divided dual carriageway): 100 km/h (up to 120 km/h where posted)
-# - Routes nationales / régionales / provinciales (rural): 100 km/h
-# - Agglomération (urban built-up areas): 60 km/h (school/hospital zones 30-40 km/h)
-# - Piste / unpaved rural track: 40 km/h advisory safe ceiling
+# Default speed limits (km/h) by road class, from Decree n° 2-10-420 of 29 September 2010
+# (application of Law n° 52-05, Code de la route), as checked on 2026-12-14:
+# - Art. 15: built-up areas (agglomérations) 60 km/h; a joint order may raise it to 80 km/h
+#   on some main roads, which shows as a posted limit.
+# - Art. 17: outside built-up areas (incl. voies express): 100 km/h for vehicles up to 3.5 t.
+# - Art. 18: autoroutes 120 km/h for vehicles up to 3.5 t (minimum 60 km/h in normal traffic).
+# - Art. 23: unpaved/gravel roads and signed residential zones: 30 km/h.
+# School zones have no figure in the decree (Art. 12 asks drivers to slow down); 30 km/h here
+# is the usual posted limit and must be checked against the signs.
 MOROCCO_LEGAL_LIMITS_KMH: Dict[str, int] = {
     "autoroute_adm": 120,
     "voie_express": 100,
@@ -39,8 +41,22 @@ MOROCCO_LEGAL_LIMITS_KMH: Dict[str, int] = {
     "route_provinciale": 100,
     "urban_arterial": 60,
     "urban_school_zone": 30,
-    "piste_rural": 40,
+    "piste_rural": 30,
 }
+
+# Where each road-class default comes from (shown to users next to the limit).
+ROAD_CLASS_LEGAL_BASIS: Dict[str, str] = {
+    "autoroute_adm": "Decree 2-10-420, art. 18",
+    "voie_express": "Decree 2-10-420, art. 17",
+    "route_nationale": "Decree 2-10-420, art. 17",
+    "route_regionale": "Decree 2-10-420, art. 17",
+    "route_provinciale": "Decree 2-10-420, art. 17",
+    "urban_arterial": "Decree 2-10-420, art. 15",
+    "urban_school_zone": "Posted limit (usual value; check the signs)",
+    "piste_rural": "Decree 2-10-420, art. 23",
+}
+
+URBAN_CLASSES = ("urban_arterial", "urban_school_zone")
 
 COMMUNITY_REPORT_STATUSES = ("pending", "verified", "rejected")
 
@@ -48,12 +64,14 @@ COMMUNITY_REPORT_STATUSES = ("pending", "verified", "rejected")
 @dataclass(frozen=True)
 class VehicleProfile:
     """
-    Vehicle & regulatory compliance profile under Moroccan Code de la route (Law 52-05):
-    - `passenger`: Standard category B driver (> 2 years license).
-    - `probationary_90`: New driver (< 2 years, distinctive '90' disc mandated by Law 52-05 Art. 14).
-    - `driving_school`: Auto-école training vehicle (capped at 90 km/h / 80 km/h rural).
-    - `fleet_van`: Commercial light utility fleet with eco-governor (110 km/h max).
-    - `heavy_truck_over_10t`: HGV / PTAC > 10T (Law 52-05: max 90 km/h autoroute, 80 km/h RN/RR).
+    Vehicle profile with its speed caps by road type (Decree n° 2-10-420):
+    - `autoroute_cap_kmh`: Art. 18 cap on autoroutes.
+    - `rural_cap_kmh`: Art. 17 cap outside built-up areas (national, regional, provincial
+      roads and voies express).
+    - `urban_cap_kmh`: highest urban limit the vehicle may use. Art. 15 sets 60 km/h and lets
+      an order raise it to 80 km/h, so ordinary vehicles carry 80 here and the road's own
+      limit decides.
+    Profiles with `policy_only=True` add caps that are an operator's choice, not the law.
     """
 
     profile_id: str
@@ -66,36 +84,92 @@ class VehicleProfile:
     accel_mps2: float
     decel_mps2: float
     engine_brake_descent_cap_kmh: int
+    legal_basis: str = ""
+    policy_only: bool = False
 
 
 VEHICLE_PROFILES: Dict[str, VehicleProfile] = {
     "passenger": VehicleProfile(
         profile_id="passenger",
-        label="Standard Passenger (Permis B)",
+        label="Car, motorcycle or vehicle up to 3.5 t (incl. taxis cat. 1-2)",
         mass_kg=1450.0,
         max_legal_speed_kmh=120,
         autoroute_cap_kmh=120,
         rural_cap_kmh=100,
-        urban_cap_kmh=60,
+        urban_cap_kmh=80,
         accel_mps2=1.9,
         decel_mps2=3.0,
         engine_brake_descent_cap_kmh=85,
+        legal_basis="Decree 2-10-420, art. 15, 17, 18",
     ),
     "probationary_90": VehicleProfile(
         profile_id="probationary_90",
-        label="Novice Driver < 2 yrs ('90' Disc - Law 52-05)",
+        label="Driver in the probationary period (90 km/h max)",
         mass_kg=1450.0,
         max_legal_speed_kmh=90,
         autoroute_cap_kmh=90,
         rural_cap_kmh=90,
-        urban_cap_kmh=60,
+        urban_cap_kmh=80,
         accel_mps2=1.6,
         decel_mps2=2.8,
         engine_brake_descent_cap_kmh=75,
+        legal_basis="Decree 2-10-420, art. 16",
+    ),
+    "goods_3_5_to_12t": VehicleProfile(
+        profile_id="goods_3_5_to_12t",
+        label="Goods vehicle 3.5 t to 12 t",
+        mass_kg=9000.0,
+        max_legal_speed_kmh=100,
+        autoroute_cap_kmh=100,
+        rural_cap_kmh=90,
+        urban_cap_kmh=80,
+        accel_mps2=0.9,
+        decel_mps2=2.0,
+        engine_brake_descent_cap_kmh=60,
+        legal_basis="Decree 2-10-420, art. 17, 18",
+    ),
+    "goods_12_to_19t": VehicleProfile(
+        profile_id="goods_12_to_19t",
+        label="Goods vehicle 12 t to 19 t",
+        mass_kg=16000.0,
+        max_legal_speed_kmh=90,
+        autoroute_cap_kmh=90,
+        rural_cap_kmh=80,
+        urban_cap_kmh=80,
+        accel_mps2=0.7,
+        decel_mps2=1.8,
+        engine_brake_descent_cap_kmh=50,
+        legal_basis="Decree 2-10-420, art. 17, 18",
+    ),
+    "goods_over_19t": VehicleProfile(
+        profile_id="goods_over_19t",
+        label="Goods vehicle over 19 t",
+        mass_kg=26000.0,
+        max_legal_speed_kmh=80,
+        autoroute_cap_kmh=80,
+        rural_cap_kmh=70,
+        urban_cap_kmh=80,
+        accel_mps2=0.55,
+        decel_mps2=1.6,
+        engine_brake_descent_cap_kmh=45,
+        legal_basis="Decree 2-10-420, art. 17, 18",
+    ),
+    "bus_3_5_to_10t": VehicleProfile(
+        profile_id="bus_3_5_to_10t",
+        label="Bus or coach 3.5 t to 10 t",
+        mass_kg=9000.0,
+        max_legal_speed_kmh=100,
+        autoroute_cap_kmh=100,
+        rural_cap_kmh=90,
+        urban_cap_kmh=80,
+        accel_mps2=0.9,
+        decel_mps2=2.0,
+        engine_brake_descent_cap_kmh=60,
+        legal_basis="Decree 2-10-420, art. 17, 18",
     ),
     "driving_school": VehicleProfile(
         profile_id="driving_school",
-        label="Driving School (Auto-École Mode)",
+        label="Driving-school lesson (instructor's caps, not a legal limit)",
         mass_kg=1400.0,
         max_legal_speed_kmh=90,
         autoroute_cap_kmh=90,
@@ -104,30 +178,22 @@ VEHICLE_PROFILES: Dict[str, VehicleProfile] = {
         accel_mps2=1.4,
         decel_mps2=2.5,
         engine_brake_descent_cap_kmh=65,
+        legal_basis="Operator policy",
+        policy_only=True,
     ),
     "fleet_van": VehicleProfile(
         profile_id="fleet_van",
-        label="Commercial Fleet Delivery Van (Governed 110 km/h)",
+        label="Van up to 3.5 t with a 110 km/h company limiter",
         mass_kg=3200.0,
         max_legal_speed_kmh=110,
         autoroute_cap_kmh=110,
-        rural_cap_kmh=90,
-        urban_cap_kmh=60,
+        rural_cap_kmh=100,
+        urban_cap_kmh=80,
         accel_mps2=1.3,
         decel_mps2=2.4,
         engine_brake_descent_cap_kmh=70,
-    ),
-    "heavy_truck_over_10t": VehicleProfile(
-        profile_id="heavy_truck_over_10t",
-        label="Heavy Goods Vehicle PTAC > 10T (Law 52-05)",
-        mass_kg=26000.0,
-        max_legal_speed_kmh=90,
-        autoroute_cap_kmh=90,
-        rural_cap_kmh=80,
-        urban_cap_kmh=50,
-        accel_mps2=0.55,
-        decel_mps2=1.6,
-        engine_brake_descent_cap_kmh=45,
+        legal_basis="Decree 2-10-420, art. 15, 17, 18 + company limiter",
+        policy_only=True,
     ),
 }
 
@@ -239,8 +305,8 @@ class MoroccoRegulatoryPresets:
         1. Verified community speed-sign report (`verified_community_limit`)
         2. Explicit OSM `maxspeed` tag on the way (`segment.osm_maxspeed_kmh`)
         3. Statutory default from Moroccan Law 52-05 by road class
-        Then enforces the vehicle profile's legal ceiling (e.g., 90 km/h novice/driving school,
-        80/90 km/h HGV > 10T).
+        Then enforces the vehicle profile's cap for that road type (Decree 2-10-420 art. 16-18:
+        e.g. 90 km/h in the probationary period, 70/80 km/h for goods vehicles over 19 t).
         """
         if segment.road_class not in MOROCCO_LEGAL_LIMITS_KMH:
             raise ValueError(f"Unsupported Moroccan road class: {segment.road_class}")
@@ -255,9 +321,9 @@ class MoroccoRegulatoryPresets:
             road_limit = MOROCCO_LEGAL_LIMITS_KMH[segment.road_class]
             source = "morocco_law_52_05"
 
-        if segment.road_class in ("autoroute_adm", "voie_express"):
+        if segment.road_class == "autoroute_adm":
             profile_cap = vehicle.autoroute_cap_kmh
-        elif segment.road_class in ("urban_arterial", "urban_school_zone"):
+        elif segment.road_class in URBAN_CLASSES:
             profile_cap = vehicle.urban_cap_kmh
         else:
             profile_cap = vehicle.rural_cap_kmh
@@ -490,10 +556,15 @@ class LegalSpeedEtaEngine:
         vehicle = VEHICLE_PROFILES[vehicle_profile_id]
         details: List[SegmentEtaDetail] = []
         notes: List[str] = [
-            "Regulatory baseline: Morocco Law n° 52-05 (Code de la route) & Decree n° 2-10-420."
+            "Regulatory baseline: Morocco Law n° 52-05 (Code de la route) & Decree n° 2-10-420.",
+            "Posted signs always win: enter a posted limit where it differs from the default.",
         ]
-        if vehicle_profile_id in ("driving_school", "probationary_90", "heavy_truck_over_10t"):
-            notes.append(f"Enforced profile cap: {vehicle.label} (max {vehicle.max_legal_speed_kmh} km/h).")
+        if vehicle_profile_id != "passenger":
+            notes.append(
+                f"Vehicle caps: {vehicle.label}, max {vehicle.max_legal_speed_kmh} km/h ({vehicle.legal_basis})."
+            )
+        if vehicle.policy_only:
+            notes.append("Some caps in this profile are an operator's choice, not a legal limit.")
 
         prev_exit_speed_kmh = 0.0
         for idx, seg in enumerate(segments):

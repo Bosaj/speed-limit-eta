@@ -7,6 +7,7 @@ Community Speed-Sign Registry, Fleet/Driving-School Compliance, and GPX/GeoJSON 
 from .core import (
     COMMUNITY_REPORT_STATUSES,
     MOROCCO_LEGAL_LIMITS_KMH,
+    ROAD_CLASS_LEGAL_BASIS,
     VEHICLE_PROFILES,
     CommunitySpeedReport,
     CommunitySpeedSignRegistry,
@@ -24,6 +25,7 @@ from .core import (
 
 __all__ = [
     "MOROCCO_LEGAL_LIMITS_KMH",
+    "ROAD_CLASS_LEGAL_BASIS",
     "VEHICLE_PROFILES",
     "COMMUNITY_REPORT_STATUSES",
     "VehicleProfile",
