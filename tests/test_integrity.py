@@ -97,15 +97,49 @@ class TestMoroccoRegulatoryAndEta(unittest.TestCase):
         ]
 
     def test_morocco_legal_presets_match_law_52_05(self):
-        self.assertEqual(MOROCCO_LEGAL_LIMITS_KMH["autoroute_adm"], 120)
-        self.assertEqual(MOROCCO_LEGAL_LIMITS_KMH["route_nationale"], 100)
-        self.assertEqual(MOROCCO_LEGAL_LIMITS_KMH["urban_arterial"], 60)
+        self.assertEqual(MOROCCO_LEGAL_LIMITS_KMH["autoroute_adm"], 120)  # art. 18
+        self.assertEqual(MOROCCO_LEGAL_LIMITS_KMH["route_nationale"], 100)  # art. 17
+        self.assertEqual(MOROCCO_LEGAL_LIMITS_KMH["voie_express"], 100)  # art. 17
+        self.assertEqual(MOROCCO_LEGAL_LIMITS_KMH["urban_arterial"], 60)  # art. 15
+        self.assertEqual(MOROCCO_LEGAL_LIMITS_KMH["piste_rural"], 30)  # art. 23
+
+    def test_vehicle_caps_follow_decree_articles_16_to_18(self):
+        caps = {
+            pid: (VEHICLE_PROFILES[pid].rural_cap_kmh, VEHICLE_PROFILES[pid].autoroute_cap_kmh)
+            for pid in VEHICLE_PROFILES
+        }
+        self.assertEqual(caps["passenger"], (100, 120))
+        self.assertEqual(caps["probationary_90"], (90, 90))
+        self.assertEqual(caps["goods_3_5_to_12t"], (90, 100))
+        self.assertEqual(caps["goods_12_to_19t"], (80, 90))
+        self.assertEqual(caps["goods_over_19t"], (70, 80))
+        self.assertEqual(caps["bus_3_5_to_10t"], (90, 100))
+        self.assertTrue(VEHICLE_PROFILES["driving_school"].policy_only)
+        self.assertFalse(VEHICLE_PROFILES["passenger"].policy_only)
+
+    def test_voie_express_uses_outside_built_up_caps_and_urban_posted_80_is_kept(self):
+        engine = LegalSpeedEtaEngine()
+        route = [
+            RoadSegment(
+                segment_id="ve", name="Voie express", road_class="voie_express", length_km=10.0,
+                start_coord=(0.0, 0.0), end_coord=(0.0, 0.1),
+            ),
+            RoadSegment(
+                segment_id="ub", name="Main avenue posted 80", road_class="urban_arterial", length_km=3.0,
+                start_coord=(0.0, 0.1), end_coord=(0.0, 0.12), osm_maxspeed_kmh=80,
+            ),
+        ]
+        truck = engine.calculate_eta("t", route, "goods_over_19t")
+        car = engine.calculate_eta("c", route, "passenger")
+        self.assertEqual(truck.segments[0].legal_limit_kmh, 70)
+        self.assertEqual(car.segments[0].legal_limit_kmh, 100)
+        self.assertEqual(car.segments[1].legal_limit_kmh, 80)
 
     def test_passenger_vs_driving_school_and_hgv_compliance(self):
         engine = LegalSpeedEtaEngine()
         pax_eta = engine.calculate_eta("Rabat -> Meknes", self.sample_route, "passenger")
         school_eta = engine.calculate_eta("Rabat -> Meknes", self.sample_route, "driving_school")
-        truck_eta = engine.calculate_eta("Rabat -> Meknes", self.sample_route, "heavy_truck_over_10t")
+        truck_eta = engine.calculate_eta("Rabat -> Meknes", self.sample_route, "goods_12_to_19t")
 
         self.assertEqual(pax_eta.segments[0].legal_limit_kmh, 120)
         self.assertEqual(school_eta.segments[0].legal_limit_kmh, 90)
@@ -124,7 +158,7 @@ class TestKinematicsAndIntersections(unittest.TestCase):
     """Tests #8 and #9: Acceleration/grade resistance, mountain descents, and turn penalties."""
 
     def test_heavy_vehicle_descent_engine_braking_and_uphill_grade(self):
-        hgv = VEHICLE_PROFILES["heavy_truck_over_10t"]
+        hgv = VEHICLE_PROFILES["goods_over_19t"]
         uphill_speed = KinematicsCalculator.effective_target_speed_kmh(
             80, grade_pct=7.0, surface_quality=1.0, vehicle=hgv
         )

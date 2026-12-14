@@ -39,10 +39,27 @@ jobs:
 
       - name: Lint Python Code with Flake8
         run: |
-          flake8 src tests --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 src tests scripts --count --select=E9,F63,F7,F82 --show-source --statistics
 
       - name: Run Pytest
         env:
           PYTHONPATH: src
         run: |
           pytest -v
+
+  web:
+    name: Web calculator tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      - name: Check scripts and run tests
+        run: |
+          for f in web/*.js; do node --check "$f"; done
+          npm test

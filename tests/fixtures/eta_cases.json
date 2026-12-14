@@ -1,0 +1,850 @@
+[
+ {
+  "route": "mixed",
+  "vehicle": "passenger",
+  "segments": [
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 4.0,
+    "intersections": [
+     {
+      "kind": "traffic_light",
+      "count": 3,
+      "trafficDensity": 0.5
+     },
+     {
+      "kind": "roundabout",
+      "count": 2,
+      "trafficDensity": 0.5
+     }
+    ]
+   },
+   {
+    "roadClass": "autoroute_adm",
+    "lengthKm": 180.0,
+    "intersections": [
+     {
+      "kind": "toll_plaza",
+      "count": 2,
+      "trafficDensity": 0.2
+     }
+    ]
+   },
+   {
+    "roadClass": "route_nationale",
+    "lengthKm": 35.0,
+    "postedLimitKmh": 80,
+    "gradePct": 6.5
+   },
+   {
+    "roadClass": "route_regionale",
+    "lengthKm": 22.0,
+    "gradePct": -7.0,
+    "surfaceQuality": 0.85
+   },
+   {
+    "roadClass": "piste_rural",
+    "lengthKm": 6.0,
+    "surfaceQuality": 0.7
+   },
+   {
+    "roadClass": "urban_school_zone",
+    "lengthKm": 0.4,
+    "intersections": [
+     {
+      "kind": "stop_sign",
+      "count": 1,
+      "trafficDensity": 0.8
+     }
+    ]
+   }
+  ],
+  "totalSec": 9695.883,
+  "optimisticSec": 8990.492,
+  "conservativeSec": 11341.795,
+  "limits": [
+   60,
+   120,
+   80,
+   100,
+   30,
+   30
+  ],
+  "targets": [
+   60.0,
+   120.0,
+   72.25,
+   78.75,
+   21.0,
+   30.0
+  ]
+ },
+ {
+  "route": "mixed",
+  "vehicle": "probationary_90",
+  "segments": [
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 4.0,
+    "intersections": [
+     {
+      "kind": "traffic_light",
+      "count": 3,
+      "trafficDensity": 0.5
+     },
+     {
+      "kind": "roundabout",
+      "count": 2,
+      "trafficDensity": 0.5
+     }
+    ]
+   },
+   {
+    "roadClass": "autoroute_adm",
+    "lengthKm": 180.0,
+    "intersections": [
+     {
+      "kind": "toll_plaza",
+      "count": 2,
+      "trafficDensity": 0.2
+     }
+    ]
+   },
+   {
+    "roadClass": "route_nationale",
+    "lengthKm": 35.0,
+    "postedLimitKmh": 80,
+    "gradePct": 6.5
+   },
+   {
+    "roadClass": "route_regionale",
+    "lengthKm": 22.0,
+    "gradePct": -7.0,
+    "surfaceQuality": 0.85
+   },
+   {
+    "roadClass": "piste_rural",
+    "lengthKm": 6.0,
+    "surfaceQuality": 0.7
+   },
+   {
+    "roadClass": "urban_school_zone",
+    "lengthKm": 0.4,
+    "intersections": [
+     {
+      "kind": "stop_sign",
+      "count": 1,
+      "trafficDensity": 0.8
+     }
+    ]
+   }
+  ],
+  "totalSec": 11642.015,
+  "optimisticSec": 10795.04,
+  "conservativeSec": 13618.29,
+  "limits": [
+   60,
+   90,
+   80,
+   90,
+   30,
+   30
+  ],
+  "targets": [
+   60.0,
+   90.0,
+   72.25,
+   68.75,
+   21.0,
+   30.0
+  ]
+ },
+ {
+  "route": "mixed",
+  "vehicle": "goods_3_5_to_12t",
+  "segments": [
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 4.0,
+    "intersections": [
+     {
+      "kind": "traffic_light",
+      "count": 3,
+      "trafficDensity": 0.5
+     },
+     {
+      "kind": "roundabout",
+      "count": 2,
+      "trafficDensity": 0.5
+     }
+    ]
+   },
+   {
+    "roadClass": "autoroute_adm",
+    "lengthKm": 180.0,
+    "intersections": [
+     {
+      "kind": "toll_plaza",
+      "count": 2,
+      "trafficDensity": 0.2
+     }
+    ]
+   },
+   {
+    "roadClass": "route_nationale",
+    "lengthKm": 35.0,
+    "postedLimitKmh": 80,
+    "gradePct": 6.5
+   },
+   {
+    "roadClass": "route_regionale",
+    "lengthKm": 22.0,
+    "gradePct": -7.0,
+    "surfaceQuality": 0.85
+   },
+   {
+    "roadClass": "piste_rural",
+    "lengthKm": 6.0,
+    "surfaceQuality": 0.7
+   },
+   {
+    "roadClass": "urban_school_zone",
+    "lengthKm": 0.4,
+    "intersections": [
+     {
+      "kind": "stop_sign",
+      "count": 1,
+      "trafficDensity": 0.8
+     }
+    ]
+   }
+  ],
+  "totalSec": 11450.128,
+  "optimisticSec": 10617.113,
+  "conservativeSec": 13393.829,
+  "limits": [
+   60,
+   100,
+   80,
+   90,
+   30,
+   30
+  ],
+  "targets": [
+   60.0,
+   100.0,
+   67.02,
+   53.75,
+   21.0,
+   30.0
+  ]
+ },
+ {
+  "route": "mixed",
+  "vehicle": "goods_12_to_19t",
+  "segments": [
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 4.0,
+    "intersections": [
+     {
+      "kind": "traffic_light",
+      "count": 3,
+      "trafficDensity": 0.5
+     },
+     {
+      "kind": "roundabout",
+      "count": 2,
+      "trafficDensity": 0.5
+     }
+    ]
+   },
+   {
+    "roadClass": "autoroute_adm",
+    "lengthKm": 180.0,
+    "intersections": [
+     {
+      "kind": "toll_plaza",
+      "count": 2,
+      "trafficDensity": 0.2
+     }
+    ]
+   },
+   {
+    "roadClass": "route_nationale",
+    "lengthKm": 35.0,
+    "postedLimitKmh": 80,
+    "gradePct": 6.5
+   },
+   {
+    "roadClass": "route_regionale",
+    "lengthKm": 22.0,
+    "gradePct": -7.0,
+    "surfaceQuality": 0.85
+   },
+   {
+    "roadClass": "piste_rural",
+    "lengthKm": 6.0,
+    "surfaceQuality": 0.7
+   },
+   {
+    "roadClass": "urban_school_zone",
+    "lengthKm": 0.4,
+    "intersections": [
+     {
+      "kind": "stop_sign",
+      "count": 1,
+      "trafficDensity": 0.8
+     }
+    ]
+   }
+  ],
+  "totalSec": 12708.092,
+  "optimisticSec": 11783.558,
+  "conservativeSec": 14865.337,
+  "limits": [
+   60,
+   90,
+   80,
+   80,
+   30,
+   30
+  ],
+  "targets": [
+   60.0,
+   90.0,
+   62.17,
+   43.75,
+   21.0,
+   30.0
+  ]
+ },
+ {
+  "route": "mixed",
+  "vehicle": "goods_over_19t",
+  "segments": [
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 4.0,
+    "intersections": [
+     {
+      "kind": "traffic_light",
+      "count": 3,
+      "trafficDensity": 0.5
+     },
+     {
+      "kind": "roundabout",
+      "count": 2,
+      "trafficDensity": 0.5
+     }
+    ]
+   },
+   {
+    "roadClass": "autoroute_adm",
+    "lengthKm": 180.0,
+    "intersections": [
+     {
+      "kind": "toll_plaza",
+      "count": 2,
+      "trafficDensity": 0.2
+     }
+    ]
+   },
+   {
+    "roadClass": "route_nationale",
+    "lengthKm": 35.0,
+    "postedLimitKmh": 80,
+    "gradePct": 6.5
+   },
+   {
+    "roadClass": "route_regionale",
+    "lengthKm": 22.0,
+    "gradePct": -7.0,
+    "surfaceQuality": 0.85
+   },
+   {
+    "roadClass": "piste_rural",
+    "lengthKm": 6.0,
+    "surfaceQuality": 0.7
+   },
+   {
+    "roadClass": "urban_school_zone",
+    "lengthKm": 0.4,
+    "intersections": [
+     {
+      "kind": "stop_sign",
+      "count": 1,
+      "trafficDensity": 0.8
+     }
+    ]
+   }
+  ],
+  "totalSec": 14668.422,
+  "optimisticSec": 13601.271,
+  "conservativeSec": 17158.441,
+  "limits": [
+   60,
+   80,
+   70,
+   70,
+   30,
+   30
+  ],
+  "targets": [
+   60.0,
+   80.0,
+   45.25,
+   38.75,
+   21.0,
+   30.0
+  ]
+ },
+ {
+  "route": "mixed",
+  "vehicle": "bus_3_5_to_10t",
+  "segments": [
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 4.0,
+    "intersections": [
+     {
+      "kind": "traffic_light",
+      "count": 3,
+      "trafficDensity": 0.5
+     },
+     {
+      "kind": "roundabout",
+      "count": 2,
+      "trafficDensity": 0.5
+     }
+    ]
+   },
+   {
+    "roadClass": "autoroute_adm",
+    "lengthKm": 180.0,
+    "intersections": [
+     {
+      "kind": "toll_plaza",
+      "count": 2,
+      "trafficDensity": 0.2
+     }
+    ]
+   },
+   {
+    "roadClass": "route_nationale",
+    "lengthKm": 35.0,
+    "postedLimitKmh": 80,
+    "gradePct": 6.5
+   },
+   {
+    "roadClass": "route_regionale",
+    "lengthKm": 22.0,
+    "gradePct": -7.0,
+    "surfaceQuality": 0.85
+   },
+   {
+    "roadClass": "piste_rural",
+    "lengthKm": 6.0,
+    "surfaceQuality": 0.7
+   },
+   {
+    "roadClass": "urban_school_zone",
+    "lengthKm": 0.4,
+    "intersections": [
+     {
+      "kind": "stop_sign",
+      "count": 1,
+      "trafficDensity": 0.8
+     }
+    ]
+   }
+  ],
+  "totalSec": 11450.128,
+  "optimisticSec": 10617.113,
+  "conservativeSec": 13393.829,
+  "limits": [
+   60,
+   100,
+   80,
+   90,
+   30,
+   30
+  ],
+  "targets": [
+   60.0,
+   100.0,
+   67.02,
+   53.75,
+   21.0,
+   30.0
+  ]
+ },
+ {
+  "route": "mixed",
+  "vehicle": "driving_school",
+  "segments": [
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 4.0,
+    "intersections": [
+     {
+      "kind": "traffic_light",
+      "count": 3,
+      "trafficDensity": 0.5
+     },
+     {
+      "kind": "roundabout",
+      "count": 2,
+      "trafficDensity": 0.5
+     }
+    ]
+   },
+   {
+    "roadClass": "autoroute_adm",
+    "lengthKm": 180.0,
+    "intersections": [
+     {
+      "kind": "toll_plaza",
+      "count": 2,
+      "trafficDensity": 0.2
+     }
+    ]
+   },
+   {
+    "roadClass": "route_nationale",
+    "lengthKm": 35.0,
+    "postedLimitKmh": 80,
+    "gradePct": 6.5
+   },
+   {
+    "roadClass": "route_regionale",
+    "lengthKm": 22.0,
+    "gradePct": -7.0,
+    "surfaceQuality": 0.85
+   },
+   {
+    "roadClass": "piste_rural",
+    "lengthKm": 6.0,
+    "surfaceQuality": 0.7
+   },
+   {
+    "roadClass": "urban_school_zone",
+    "lengthKm": 0.4,
+    "intersections": [
+     {
+      "kind": "stop_sign",
+      "count": 1,
+      "trafficDensity": 0.8
+     }
+    ]
+   }
+  ],
+  "totalSec": 11887.107,
+  "optimisticSec": 11022.301,
+  "conservativeSec": 13904.987,
+  "limits": [
+   50,
+   90,
+   80,
+   80,
+   30,
+   30
+  ],
+  "targets": [
+   50.0,
+   90.0,
+   72.28,
+   58.75,
+   21.0,
+   30.0
+  ]
+ },
+ {
+  "route": "mixed",
+  "vehicle": "fleet_van",
+  "segments": [
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 4.0,
+    "intersections": [
+     {
+      "kind": "traffic_light",
+      "count": 3,
+      "trafficDensity": 0.5
+     },
+     {
+      "kind": "roundabout",
+      "count": 2,
+      "trafficDensity": 0.5
+     }
+    ]
+   },
+   {
+    "roadClass": "autoroute_adm",
+    "lengthKm": 180.0,
+    "intersections": [
+     {
+      "kind": "toll_plaza",
+      "count": 2,
+      "trafficDensity": 0.2
+     }
+    ]
+   },
+   {
+    "roadClass": "route_nationale",
+    "lengthKm": 35.0,
+    "postedLimitKmh": 80,
+    "gradePct": 6.5
+   },
+   {
+    "roadClass": "route_regionale",
+    "lengthKm": 22.0,
+    "gradePct": -7.0,
+    "surfaceQuality": 0.85
+   },
+   {
+    "roadClass": "piste_rural",
+    "lengthKm": 6.0,
+    "surfaceQuality": 0.7
+   },
+   {
+    "roadClass": "urban_school_zone",
+    "lengthKm": 0.4,
+    "intersections": [
+     {
+      "kind": "stop_sign",
+      "count": 1,
+      "trafficDensity": 0.8
+     }
+    ]
+   }
+  ],
+  "totalSec": 10474.074,
+  "optimisticSec": 9712.069,
+  "conservativeSec": 12252.087,
+  "limits": [
+   60,
+   110,
+   80,
+   100,
+   30,
+   30
+  ],
+  "targets": [
+   60.0,
+   110.0,
+   71.03,
+   63.75,
+   21.0,
+   30.0
+  ]
+ },
+ {
+  "route": "short",
+  "vehicle": "passenger",
+  "segments": [
+   {
+    "roadClass": "voie_express",
+    "lengthKm": 0.3
+   },
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 2.0,
+    "postedLimitKmh": 80
+   }
+  ],
+  "totalSec": 112.049,
+  "optimisticSec": 108.313,
+  "conservativeSec": 120.765,
+  "limits": [
+   100,
+   80
+  ],
+  "targets": [
+   100.0,
+   80.0
+  ]
+ },
+ {
+  "route": "short",
+  "vehicle": "probationary_90",
+  "segments": [
+   {
+    "roadClass": "voie_express",
+    "lengthKm": 0.3
+   },
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 2.0,
+    "postedLimitKmh": 80
+   }
+  ],
+  "totalSec": 114.265,
+  "optimisticSec": 110.456,
+  "conservativeSec": 123.154,
+  "limits": [
+   90,
+   80
+  ],
+  "targets": [
+   90.0,
+   80.0
+  ]
+ },
+ {
+  "route": "short",
+  "vehicle": "goods_3_5_to_12t",
+  "segments": [
+   {
+    "roadClass": "voie_express",
+    "lengthKm": 0.3
+   },
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 2.0,
+    "postedLimitKmh": 80
+   }
+  ],
+  "totalSec": 122.225,
+  "optimisticSec": 118.15,
+  "conservativeSec": 131.733,
+  "limits": [
+   90,
+   80
+  ],
+  "targets": [
+   90.0,
+   80.0
+  ]
+ },
+ {
+  "route": "short",
+  "vehicle": "goods_12_to_19t",
+  "segments": [
+   {
+    "roadClass": "voie_express",
+    "lengthKm": 0.3
+   },
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 2.0,
+    "postedLimitKmh": 80
+   }
+  ],
+  "totalSec": 127.235,
+  "optimisticSec": 122.993,
+  "conservativeSec": 137.133,
+  "limits": [
+   80,
+   80
+  ],
+  "targets": [
+   80.0,
+   80.0
+  ]
+ },
+ {
+  "route": "short",
+  "vehicle": "goods_over_19t",
+  "segments": [
+   {
+    "roadClass": "voie_express",
+    "lengthKm": 0.3
+   },
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 2.0,
+    "postedLimitKmh": 80
+   }
+  ],
+  "totalSec": 133.444,
+  "optimisticSec": 128.995,
+  "conservativeSec": 143.825,
+  "limits": [
+   70,
+   80
+  ],
+  "targets": [
+   70.0,
+   80.0
+  ]
+ },
+ {
+  "route": "short",
+  "vehicle": "bus_3_5_to_10t",
+  "segments": [
+   {
+    "roadClass": "voie_express",
+    "lengthKm": 0.3
+   },
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 2.0,
+    "postedLimitKmh": 80
+   }
+  ],
+  "totalSec": 122.225,
+  "optimisticSec": 118.15,
+  "conservativeSec": 131.733,
+  "limits": [
+   90,
+   80
+  ],
+  "targets": [
+   90.0,
+   80.0
+  ]
+ },
+ {
+  "route": "short",
+  "vehicle": "driving_school",
+  "segments": [
+   {
+    "roadClass": "voie_express",
+    "lengthKm": 0.3
+   },
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 2.0,
+    "postedLimitKmh": 80
+   }
+  ],
+  "totalSec": 168.315,
+  "optimisticSec": 162.704,
+  "conservativeSec": 181.408,
+  "limits": [
+   80,
+   50
+  ],
+  "targets": [
+   80.0,
+   50.0
+  ]
+ },
+ {
+  "route": "short",
+  "vehicle": "fleet_van",
+  "segments": [
+   {
+    "roadClass": "voie_express",
+    "lengthKm": 0.3
+   },
+   {
+    "roadClass": "urban_arterial",
+    "lengthKm": 2.0,
+    "postedLimitKmh": 80
+   }
+  ],
+  "totalSec": 116.48,
+  "optimisticSec": 112.597,
+  "conservativeSec": 125.541,
+  "limits": [
+   100,
+   80
+  ],
+  "targets": [
+   100.0,
+   80.0
+  ]
+ }
+]

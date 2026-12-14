@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speed Limit ETA Maroc — temps de trajet aux vitesses légales</title>
+  <meta name="description" content="Estimez un trajet au Maroc en respectant les limitations de vitesse du décret 2-10-420 : voiture, permis probatoire, camions, bus." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Speed Limit ETA <span class="flag">Maroc</span></h1>
+      <p data-i18n="tagline"></p>
+    </div>
+    <label class="lang"><span data-i18n="language"></span>
+      <select id="locale"><option value="fr">Français</option><option value="en">English</option></select>
+    </label>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 data-i18n="vehicleTitle"></h2>
+      <select id="vehicle"></select>
+      <p class="hint" id="vehicle-basis"></p>
+      <label><span data-i18n="traffic"></span>
+        <select id="traffic">
+          <option value="0.2" data-i18n="trafficLight"></option>
+          <option value="0.5" data-i18n="trafficNormal" selected></option>
+          <option value="0.8" data-i18n="trafficHeavy"></option>
+        </select>
+      </label>
+    </section>
+
+    <section class="card wide">
+      <div class="row-head">
+        <h2 data-i18n="routeTitle"></h2>
+        <div class="row-actions">
+          <button type="button" id="example-btn" data-i18n="example"></button>
+          <button type="button" id="add-btn" class="primary" data-i18n="addSegment"></button>
+        </div>
+      </div>
+      <p class="hint" data-i18n="routeHint"></p>
+      <div id="segments"></div>
+    </section>
+
+    <section class="card wide" id="result-card">
+      <h2 data-i18n="resultTitle"></h2>
+      <div id="result"></div>
+      <div class="row-actions">
+        <button type="button" id="copy-btn" data-i18n="copyLink"></button>
+      </div>
+      <p id="copy-status" class="hint" aria-live="polite"></p>
+    </section>
+
+    <section class="card wide">
+      <h2 data-i18n="lawTitle"></h2>
+      <div id="law"></div>
+      <p class="hint" data-i18n="lawNote"></p>
+      <p class="hint"><span data-i18n="lawSource"></span> <a href="https://maroctl.com/routier/code-de-la-route/decret-n-2-10-420-regles-de-la-circulation-routiere/" rel="noopener noreferrer" target="_blank">maroctl.com</a> · <a href="https://en.wikipedia.org/wiki/Speed_limits_in_Morocco" rel="noopener noreferrer" target="_blank">Wikipedia</a></p>
+    </section>
+  </main>
+  <footer data-i18n="footer"></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
