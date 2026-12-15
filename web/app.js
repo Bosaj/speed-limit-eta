@@ -30,7 +30,7 @@ const UI = {
     range: (a, b) => `entre ${a} et ${b}`,
     distance: 'Distance', avg: 'Moyenne',
     colSection: 'Tronçon', colLimit: 'Limite appliquée', colSpeed: 'Vitesse retenue', colTime: 'Temps', colWhy: 'Source',
-    posted: 'panneau', cappedBy: 'limitée pour ce véhicule',
+    postedTag: 'panneau', cappedBy: 'limitée pour ce véhicule',
     copyLink: 'Copier le lien du trajet', copied: 'Lien copié.', copyFail: 'Copie impossible : copiez l’adresse de la page.',
     lawTitle: 'Limitations de vitesse utilisées (km/h)',
     lawNote: 'Les panneaux priment toujours. Dans les agglomérations, la limite de 60 km/h peut être portée à 80 km/h sur certains axes (art. 15). Les profils « auto-école » et « limiteur 110 » ajoutent des plafonds choisis par l’opérateur, pas par la loi. Ce calcul est une estimation, pas un avis juridique.',
@@ -42,6 +42,8 @@ const UI = {
       autoroute_adm: 'Autoroute', voie_express: 'Voie express', route_nationale: 'Route nationale', route_regionale: 'Route régionale',
       route_provinciale: 'Route provinciale', urban_arterial: 'Agglomération', urban_school_zone: 'Zone scolaire (panneau)', piste_rural: 'Piste non revêtue',
     },
+    ex: ['Sortie de ville', 'Autoroute', 'Route nationale', 'Arrivée'],
+    kmh: 'km/h', kmUnit: 'km',
   },
   en: {
     tagline: 'How long does a trip in Morocco take at the legal speed limits?',
@@ -61,7 +63,7 @@ const UI = {
     range: (a, b) => `between ${a} and ${b}`,
     distance: 'Distance', avg: 'Average',
     colSection: 'Section', colLimit: 'Limit used', colSpeed: 'Speed used', colTime: 'Time', colWhy: 'Source',
-    posted: 'sign', cappedBy: 'capped for this vehicle',
+    postedTag: 'sign', cappedBy: 'capped for this vehicle',
     copyLink: 'Copy trip link', copied: 'Link copied.', copyFail: 'Copy is blocked here: copy the page address instead.',
     lawTitle: 'Speed limits used (km/h)',
     lawNote: 'Signs always win. In towns the 60 km/h limit can be raised to 80 km/h on some roads (art. 15). The driving-school and 110 limiter profiles add caps chosen by the operator, not the law. This is an estimate, not legal advice.',
@@ -73,8 +75,44 @@ const UI = {
       autoroute_adm: 'Autoroute', voie_express: 'Expressway (voie express)', route_nationale: 'National road', route_regionale: 'Regional road',
       route_provinciale: 'Provincial road', urban_arterial: 'Built-up area', urban_school_zone: 'School zone (signed)', piste_rural: 'Unpaved track',
     },
+    ex: ['Leaving town', 'Autoroute', 'National road', 'Arrival'],
+    kmh: 'km/h', kmUnit: 'km',
+  },
+  ar: {
+    tagline: 'كم يستغرق مشوار في المغرب مع احترام حدود السرعة القانونية؟',
+    language: 'اللغة',
+    vehicleTitle: 'المركبة',
+    traffic: 'حركة المرور عند التقاطعات',
+    trafficLight: 'خفيفة', trafficNormal: 'عادية', trafficHeavy: 'كثيفة',
+    routeTitle: 'المسار، جزءًا بجزء',
+    routeHint: 'أضف كل جزء من الرحلة مع طوله. إذا أظهرت لافتة حدًا مختلفًا للسرعة فأدخله: سيحل محل القيمة الافتراضية.',
+    example: 'مثال', addSegment: 'إضافة جزء',
+    name: 'الاسم (اختياري)', roadType: 'نوع الطريق', km: 'الطول (كم)', posted: 'اللافتة (كم/س)', grade: 'الانحدار (٪)', surface: 'حالة الطريق',
+    surfGood: 'جيدة', surfFair: 'متوسطة', surfPoor: 'سيئة',
+    junctions: 'التقاطعات والأداء', stops: 'علامات قف', lights: 'إشارات ضوئية', roundabouts: 'دوّارات', tolls: 'محطات الأداء',
+    remove: 'حذف هذا الجزء',
+    resultTitle: 'المدة التقديرية',
+    noRoute: 'أضف جزءًا واحدًا على الأقل مع طوله.',
+    range: (a, b) => `بين ${a} و${b}`,
+    distance: 'المسافة', avg: 'المتوسط',
+    colSection: 'الجزء', colLimit: 'الحد المطبّق', colSpeed: 'السرعة المعتمدة', colTime: 'المدة', colWhy: 'المصدر',
+    postedTag: 'لافتة', cappedBy: 'محدودة لهذه المركبة',
+    copyLink: 'نسخ رابط المسار', copied: 'تم نسخ الرابط.', copyFail: 'النسخ غير ممكن هنا: انسخ عنوان الصفحة.',
+    lawTitle: 'حدود السرعة المستعملة (كم/س)',
+    lawNote: 'اللافتات لها الأولوية دائمًا. داخل التجمعات العمرانية يمكن رفع حد 60 كم/س إلى 80 كم/س في بعض المحاور (المادة 15). ملفا «مدرسة تعليم السياقة» و«محدِّد 110» يضيفان سقوفًا يختارها المشغّل وليس القانون. هذا الحساب تقدير وليس استشارة قانونية.',
+    lawSource: 'المصدر: المرسوم رقم 2-10-420 الصادر في 29 شتنبر 2010 (القانون 52-05)، المواد من 15 إلى 23، نص اطُّلع عليه في 14/12/2026:',
+    colVehicle: 'المركبة', colTown: 'داخل التجمعات', colOutside: 'خارج التجمعات', colAutoroute: 'الطريق السيار', colBasis: 'السند',
+    policy: 'اختيار المشغّل',
+    footer: 'Speed Limit ETA · تقدير بالسرعات القانونية، بدون حساب وبدون إرسال أي بيانات',
+    road: {
+      autoroute_adm: 'طريق سيار', voie_express: 'طريق سريع', route_nationale: 'طريق وطنية', route_regionale: 'طريق جهوية',
+      route_provinciale: 'طريق إقليمية', urban_arterial: 'داخل تجمع عمراني', urban_school_zone: 'منطقة مدرسية (بلافتة)', piste_rural: 'مسلك غير معبّد',
+    },
+    ex: ['الخروج من المدينة', 'الطريق السيار', 'الطريق الوطنية', 'الوصول'],
+    kmh: 'كم/س', kmUnit: 'كم',
   },
 };
+
 
 const VEHICLE_LABELS = {
   fr: {
@@ -87,20 +125,45 @@ const VEHICLE_LABELS = {
     driving_school: 'Leçon d’auto-école (plafonds du moniteur)',
     fleet_van: 'Utilitaire ≤ 3,5 t avec limiteur 110 km/h',
   },
+  ar: {
+    passenger: 'سيارة أو دراجة نارية أو مركبة حتى 3,5 طن (سيارات الأجرة صنف 1 و2)',
+    probationary_90: 'سائق في فترة الاختبار (90 كم/س كحد أقصى)',
+    goods_3_5_to_12t: 'نقل البضائع من 3,5 إلى 12 طن',
+    goods_12_to_19t: 'نقل البضائع من 12 إلى 19 طن',
+    goods_over_19t: 'نقل البضائع أكثر من 19 طن',
+    bus_3_5_to_10t: 'حافلة أو حافلة سياحية من 3,5 إلى 10 طن',
+    driving_school: 'درس في مدرسة تعليم السياقة (سقوف المدرّب)',
+    fleet_van: 'مركبة نفعية حتى 3,5 طن بمحدِّد سرعة 110 كم/س',
+  },
 };
 
 const SURFACE = { good: 1, fair: 0.85, poor: 0.7 };
 const $ = (s) => document.querySelector(s);
-let locale = 'fr';
-try { locale = localStorage.getItem('sle-locale') || 'fr'; } catch { locale = 'fr'; }
-if (!UI[locale]) locale = 'fr';
+let locale = null;
+try { locale = localStorage.getItem('sle-locale'); } catch { locale = null; }
+if (!UI[locale]) {
+  // First visit: follow the browser's language when we have it, else French.
+  const nav = ((typeof navigator !== 'undefined' && navigator.language) || 'fr').slice(0, 2).toLowerCase();
+  locale = UI[nav] ? nav : 'fr';
+}
 const t = (k) => UI[locale][k];
 // Legal-basis strings come from the Python engine in English.
-const basisText = (b) => (locale === 'fr'
-  ? b.replace('Decree', 'Décret').replace('Operator policy', 'Choix de l’opérateur')
-    .replace('company limiter', 'limiteur de l’entreprise')
-    .replace('Posted limit (usual value; check the signs)', 'Panneau (valeur usuelle, à vérifier)')
-  : b);
+const basisText = (b) => {
+  if (locale === 'fr') {
+    return b.replace('Decree', 'Décret').replace('Operator policy', 'Choix de l’opérateur')
+      .replace('company limiter', 'limiteur de l’entreprise')
+      .replace('Posted limit (usual value; check the signs)', 'Panneau (valeur usuelle, à vérifier)');
+  }
+  if (locale === 'ar') {
+    return b.replace('Posted limit (usual value; check the signs)', 'اللافتة (قيمة معتادة، تحقّق من اللافتات)')
+      .replace('Operator policy', 'اختيار المشغّل')
+      .replace('company limiter', 'محدِّد سرعة الشركة')
+      .replace(/Decree 2-10-420, art\. ([\d, ]+)/, (_, arts) => `المرسوم 2-10-420، ${arts.includes(',') ? 'المواد' : 'المادة'} ${arts.trim()}`);
+  }
+  return b;
+};
+// Durations and units in the chosen language (the engine formats in Latin units).
+const dur = (sec) => (locale === 'ar' ? formatDuration(sec).replace(' h ', ' س ').replace(' min', ' د') : formatDuration(sec));
 const vLabel = (id) => VEHICLE_LABELS[locale]?.[id] || VEHICLES[id].label;
 
 let state = { v: 'passenger', d: 0.5, s: [] };
@@ -109,10 +172,10 @@ function example() {
   return {
     v: 'passenger', d: 0.5,
     s: [
-      { n: 'Sortie de ville', c: 'urban_arterial', k: 6, tl: 4, ra: 2 },
-      { n: 'Autoroute', c: 'autoroute_adm', k: 150, tp: 2 },
-      { n: 'Route nationale', c: 'route_nationale', k: 40, g: 4, ra: 1 },
-      { n: 'Arrivée', c: 'urban_arterial', k: 3, tl: 2 },
+      { n: t('ex')[0], c: 'urban_arterial', k: 6, tl: 4, ra: 2 },
+      { n: t('ex')[1], c: 'autoroute_adm', k: 150, tp: 2 },
+      { n: t('ex')[2], c: 'route_nationale', k: 40, g: 4, ra: 1 },
+      { n: t('ex')[3], c: 'urban_arterial', k: 3, tl: 2 },
     ],
   };
 }
@@ -267,10 +330,10 @@ function renderResult() {
   big.className = 'big';
   const time = document.createElement('div');
   time.className = 'time';
-  time.textContent = formatDuration(eta.totalSec);
+  time.textContent = dur(eta.totalSec);
   const sub = document.createElement('div');
   sub.className = 'sub';
-  sub.textContent = `${t('range')(formatDuration(eta.optimisticSec), formatDuration(eta.conservativeSec))} · ${t('distance')} ${eta.totalDistanceKm.toFixed(1)} km · ${t('avg')} ${Math.round(eta.averageKmh)} km/h`;
+  sub.textContent = `${t('range')(dur(eta.optimisticSec), dur(eta.conservativeSec))} · ${t('distance')} ${eta.totalDistanceKm.toFixed(1)} ${t('kmUnit')} · ${t('avg')} ${Math.round(eta.averageKmh)} ${t('kmh')}`;
   big.append(time, sub);
 
   const table = document.createElement('table');
@@ -278,15 +341,15 @@ function renderResult() {
   eta.segments.forEach((d, i) => {
     const tr = document.createElement('tr');
     tr.append(
-      cell(`${i + 1}. ${d.name || t('road')[d.roadClass]} · ${d.lengthKm} km`),
-      cell(`${d.legalLimitKmh} km/h`, 'num'),
-      cell(`${Math.round(d.effectiveTargetKmh)} km/h`, 'num'),
-      cell(formatDuration(d.totalSec), 'num'),
+      cell(`${i + 1}. ${d.name || t('road')[d.roadClass]} · ${d.lengthKm} ${t('kmUnit')}`),
+      cell(`${d.legalLimitKmh} ${t('kmh')}`, 'num'),
+      cell(`${Math.round(d.effectiveTargetKmh)} ${t('kmh')}`, 'num'),
+      cell(dur(d.totalSec), 'num'),
     );
     const why = document.createElement('td');
     const tag = document.createElement('span');
     tag.className = 'tag';
-    tag.textContent = d.limitSource === 'posted' ? t('posted') : basisText(d.basis);
+    tag.textContent = d.limitSource === 'posted' ? t('postedTag') : basisText(d.basis);
     why.append(tag);
     if (d.cappedByVehicle) {
       const c = document.createElement('span');
@@ -344,6 +407,7 @@ function renderVehicles() {
 
 function applyLocale() {
   document.documentElement.lang = locale;
+  document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
   $('#locale').value = locale;
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   renderVehicles();

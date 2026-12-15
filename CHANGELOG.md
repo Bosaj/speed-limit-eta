@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-15
+### Added
+- Arabic (right to left) beside French and English: page texts, vehicle names, legal-basis notes, durations and units. On a first visit the page follows the browser's language. A test fails if a language is missing a text.
+
+### Fixed
+- The "Sign (km/h)" field label showed the word "sign" because two texts shared one key.
+
 ## [0.5.0] - 2026-12-14
 ### Fixed
 - Speed limits checked against Decree n° 2-10-420 (art. 15-23):
