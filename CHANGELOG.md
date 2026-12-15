@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-15
+### Added
+- Speed limit map (`web/map.html`): roads from OpenStreetMap through the Overpass API, drawn with Leaflet 1.9.4 (vendored, BSD-2) on OSM tiles. Solid lines are signed `maxspeed` values; dashed lines are the decree's defaults where no sign is mapped. Click a road to see the limit and its source, add it to a trip and open the trip in the calculator. Links to edit the area on OpenStreetMap so people can add missing signs. Arabic, French and English, with the language shared with the calculator.
+- `web/osm.js` (maxspeed parsing, OSM road type to decree class, defaults, Overpass query, lengths) with `tests/web_osm.test.mjs`.
+- Content-Security-Policy now allows OSM tiles and the Overpass API; geolocation only on this site.
+
 ## [0.6.0] - 2026-12-15
 ### Added
 - Arabic (right to left) beside French and English: page texts, vehicle names, legal-basis notes, durations and units. On a first visit the page follows the browser's language. A test fails if a language is missing a text.

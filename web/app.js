@@ -14,6 +14,7 @@ import {
 const UI = {
   fr: {
     tagline: 'Combien de temps dure un trajet au Maroc en respectant les limitations de vitesse ?',
+    mapLink: 'Voir les limitations sur la carte →',
     language: 'Langue',
     vehicleTitle: 'Véhicule',
     traffic: 'Circulation aux carrefours',
@@ -47,6 +48,7 @@ const UI = {
   },
   en: {
     tagline: 'How long does a trip in Morocco take at the legal speed limits?',
+    mapLink: 'See the speed limits on a map →',
     language: 'Language',
     vehicleTitle: 'Vehicle',
     traffic: 'Traffic at junctions',
@@ -80,6 +82,7 @@ const UI = {
   },
   ar: {
     tagline: 'كم يستغرق مشوار في المغرب مع احترام حدود السرعة القانونية؟',
+    mapLink: 'شاهد حدود السرعة على الخريطة ←',
     language: 'اللغة',
     vehicleTitle: 'المركبة',
     traffic: 'حركة المرور عند التقاطعات',
