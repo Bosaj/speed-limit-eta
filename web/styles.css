@@ -66,3 +66,8 @@ a.button.primary { background: var(--accent); color: #fff; border-color: var(--a
 button.small { width: auto; padding: 6px 10px; margin-top: 6px; }
 #trip { padding-inline-start: 20px; font-size: 13px; }
 .leaflet-container { font: inherit; }
+
+/* Logo beside the page title */
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h1 { margin-top: 0; margin-bottom: 0; }
+.brand .logo { flex: none; border-radius: 10px; }
