@@ -28,7 +28,7 @@ button { cursor: pointer; font-weight: 600; }
 .big .time { font-size: 34px; font-weight: 750; }
 .big .sub { color: var(--muted); }
 table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
-th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th, td { text-align: start; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { color: var(--muted); font-weight: 600; }
 td.num { font-variant-numeric: tabular-nums; }
 .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #eef3ee; color: var(--accent); }
@@ -42,3 +42,5 @@ a { color: var(--accent); }
   .seg .remove { grid-column: 3; justify-self: end; }
   .junctions { grid-template-columns: 1fr 1fr; }
 }
+
+[dir="rtl"] body { font-family: system-ui, "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif; }

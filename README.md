@@ -55,7 +55,7 @@ The engine and a public web calculator exist (see "Use it" below). If you are an
 
 ## Use it
 
-Open **https://speed-limit-eta.vercel.app** (French or English). Pick the vehicle, add each section of the trip (road type, length, and the posted limit if a sign differs), optionally grades, surface, stops, lights, roundabouts and tolls. The page shows the time at legal speeds, a range, and which limit each section used and why. The trip is kept in the link, so it can be shared. Nothing is sent to a server, and there is no map or routing: you enter the sections.
+Open **https://speed-limit-eta.vercel.app** (Arabic, French or English; Arabic is right to left, and the browser remembers the choice). Pick the vehicle, add each section of the trip (road type, length, and the posted limit if a sign differs), optionally grades, surface, stops, lights, roundabouts and tolls. The page shows the time at legal speeds, a range, and which limit each section used and why. The trip is kept in the link, so it can be shared. Nothing is sent to a server, and there is no map or routing: you enter the sections.
 
 ## Speed limits and sources
 
