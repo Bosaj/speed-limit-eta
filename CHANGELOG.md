@@ -3,6 +3,8 @@
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Browser tab icon and logo: a speed-limit sign (`web/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`) on both the calculator and the map, a web app manifest, and the logo beside the page title. `tests/web_icons.test.mjs` checks the links and files.
 
 ## [0.7.0] - 2026-12-15
 ### Added
