@@ -2,7 +2,7 @@
 
 > Estimate journey time from the speed limits along a route, for roads where navigation apps have poor data.
 
-**Status:** live at **[speed-limit-eta.vercel.app](https://speed-limit-eta.vercel.app)** (v0.5): a web calculator on top of the engine in `src/speed_limit_eta`. Speed limits checked against Decree n° 2-10-420 on 2026-12-14. **Feasibility rating:** 3/10 — navigation apps already estimate ETAs; only useful where their data is weak.
+**Status:** live at **[speed-limit-eta.vercel.app](https://speed-limit-eta.vercel.app)** (v0.7): a web calculator and a speed limit map on top of the engine in `src/speed_limit_eta`. Speed limits checked against Decree n° 2-10-420 on 2026-12-14. **Feasibility rating:** 3/10 — navigation apps already estimate ETAs; only useful where their data is weak.
 **Idea:** #06 in the owner's ideas backlog. **Author:** Oussama Elhadji (`@Bosaj`) <oussousselhadji@gmail.com>.
 
 ---
@@ -55,7 +55,16 @@ The engine and a public web calculator exist (see "Use it" below). If you are an
 
 ## Use it
 
-Open **https://speed-limit-eta.vercel.app** (Arabic, French or English; Arabic is right to left, and the browser remembers the choice). Pick the vehicle, add each section of the trip (road type, length, and the posted limit if a sign differs), optionally grades, surface, stops, lights, roundabouts and tolls. The page shows the time at legal speeds, a range, and which limit each section used and why. The trip is kept in the link, so it can be shared. Nothing is sent to a server, and there is no map or routing: you enter the sections.
+Open **https://speed-limit-eta.vercel.app** (Arabic, French or English; Arabic is right to left, and the browser remembers the choice). Pick the vehicle, add each section of the trip (road type, length, and the posted limit if a sign differs), optionally grades, surface, stops, lights, roundabouts and tolls. The page shows the time at legal speeds, a range, and which limit each section used and why. The trip is kept in the link, so it can be shared. The calculator sends nothing to a server and does no routing: you enter the sections.
+
+### Speed limit map
+
+**https://speed-limit-eta.vercel.app/map.html** shows the limits on a map (Leaflet with OpenStreetMap tiles). When you zoom in to a neighbourhood, the page asks the free Overpass API for the roads in view and colours each one:
+
+- **Solid line:** a `maxspeed` that OpenStreetMap volunteers added from the real sign (or `MA:urban` / `MA:rural` / `MA:motorway`).
+- **Dashed line:** no sign mapped yet, so the legal default from the decree. Roads that can run through towns or open country show both values (60 km/h in town, the open-road limit outside), because OSM tags don't say which stretch is which.
+
+Click a road to see its limit and where it comes from, add it to a trip and open the trip in the calculator. The community part is OpenStreetMap itself: a missing or wrong sign is fixed there with a free account (the page links to the right spot), and it shows on the map after the next data update. Please add only signs you have seen yourself. The map follows the [OSM tile](https://operations.osmfoundation.org/policies/tiles/) and Overpass usage rules: roads load only from zoom 14, requests wait until you stop moving, and answers are cached. Helpers: `web/osm.js`, tested in `tests/web_osm.test.mjs`.
 
 ## Speed limits and sources
 

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carte des limitations de vitesse au Maroc · Speed Limit ETA</title>
+  <meta name="description" content="Speed limits on Moroccan roads from OpenStreetMap signs, with the legal defaults of Decree 2-10-420 where no sign is mapped. Arabic, French and English." />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="map.js"></script>
+</head>
+<body class="map-page">
+  <header>
+    <div>
+      <h1><span data-t="title"></span> <span class="flag">Maroc</span></h1>
+      <p><a href="index.html" id="back" data-t="back"></a></p>
+    </div>
+    <label class="lang"><span data-t="language"></span>
+      <select id="locale"><option value="ar" lang="ar">العربية</option><option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option></select>
+    </label>
+  </header>
+  <main class="map-main">
+    <section class="card wide">
+      <p class="hint" data-t="intro"></p>
+      <div class="map-tools">
+        <label class="inline"><span data-t="city"></span> <select id="city"></select></label>
+        <button type="button" id="locate" data-t="locate"></button>
+        <span id="map-status" class="hint" role="status" aria-live="polite"></span>
+      </div>
+      <div id="map" aria-label="Map"></div>
+      <div id="legend" class="legend"></div>
+    </section>
+    <section class="card">
+      <h2 data-t="tripTitle"></h2>
+      <p id="trip-summary" class="hint"></p>
+      <ol id="trip"></ol>
+      <div class="row-actions">
+        <a id="open-calc" class="button primary" href="index.html" data-t="openCalc"></a>
+        <button type="button" id="clear-trip" data-t="clear"></button>
+      </div>
+    </section>
+    <section class="card">
+      <h2 data-t="communityTitle"></h2>
+      <p class="hint" data-t="community"></p>
+      <p><a id="edit-here" href="https://www.openstreetmap.org/edit" rel="noopener noreferrer" target="_blank" data-t="editHere"></a></p>
+      <p class="hint" data-t="credits"></p>
+    </section>
+  </main>
+</body>
+</html>

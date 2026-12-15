@@ -1,9 +1,9 @@
 {
   "name": "speed-limit-eta-web",
-  "version": "0.5.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
-  "description": "Web calculator for speed-limit-eta (static site in web/).",
+  "description": "Web calculator and speed limit map for speed-limit-eta (static site in web/).",
   "scripts": {
     "test": "node --test tests/*.test.mjs"
   },
